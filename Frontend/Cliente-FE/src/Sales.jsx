@@ -54,7 +54,8 @@ const Sales = () => {
       fetchSales();
       fetchReport();
     } catch (err) {
-      alert("Error al registrar la venta");
+      //alert(err.response.data.message);
+      setError(err.response?.data?.message || "Error registering sale");
     }
   };
 
@@ -82,6 +83,8 @@ const Sales = () => {
             }
           />
           <button onClick={handleRegister}>Register Sale</button>
+        
+        {error && <p>{error}</p>}
         </div>
 
         <h3>Sales List</h3>
@@ -97,7 +100,7 @@ const Sales = () => {
           <tbody>
             {loading ? (
               <tr>
-                <td colSpan="4">Cargando ventas...</td>
+                <td colSpan="4">Loading Sales...</td>
               </tr>
             ) : sales.length > 0 ? (
               sales.map((sale) => (
@@ -141,7 +144,7 @@ const Sales = () => {
           </tbody>
         </table>
       </div>
-      {error && <p>{error}</p>}
+
     </div>
   );
 };
