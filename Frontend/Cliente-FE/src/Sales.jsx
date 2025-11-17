@@ -68,6 +68,7 @@ const Sales = () => {
           <h3>Register New Sale</h3>
           <input
             type="number"
+            min="0.01"
             step="0.01"
             placeholder="Amount"
             value={newSale.amount}
@@ -75,7 +76,6 @@ const Sales = () => {
           />
           <input
             type="number"
-            step="0.01"
             placeholder="customer ID"
             value={newSale.id_customer}
             onChange={(e) =>

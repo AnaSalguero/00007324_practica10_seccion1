@@ -11,6 +11,13 @@ export const registerSale = async (req, res) => {
     });
   }
 
+  if (amount <= 0) {
+    return res.status(400).json({
+      success: false,
+      message: "Amount must be greater than zero",
+    });
+  }
+
   const exists = await customerExists(id_customer);
     if (!exists) {
       return res.status(404).json({
